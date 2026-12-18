@@ -1,0 +1,50 @@
+server:
+  # 注意：v1 的 .env 里有 APP_PORT=8050（Dash 旧端口），这里用独立变量，默认 8080
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: dashboard-api
+  # 直接复用 v1 的 .env（不复制口令文件），也可在 backend/ 下放自己的 .env；
+  # 真正的环境变量优先级更高，生产环境用 export DB_PASSWORD=... 即可。
+  config:
+    import:
+      - "optional:file:./.env[.properties]"
+      - "optional:file:../scripts/.env[.properties]"
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:dashboard2}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout: 5000
+      validation-timeout: 3000
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 600ms
+      connect-timeout: 600ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 0
+
+dashboard:
+  # 前端轮询间隔（毫秒），由 /api/dashboard/meta 下发给 Vue
+  refresh-ms: ${REFRESH_MS:10000}
+  cache:
+    # 数据指纹缓存时间：很短，保证基础表更新后 3 秒内可被感知
+    version-ttl-seconds: 3
+    # 整份快照缓存时间：指纹变化后 key 自然失效，不会读到旧数据
+    snapshot-ttl-seconds: 60
+
+logging:
+  level:
+    root: info
+    com.dashboard: info

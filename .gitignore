@@ -19,6 +19,19 @@ logs/
 .mypy_cache/
 .ipynb_checkpoints/
 
+# Java / Maven（backend）
+backend/target/
+*.class
+*.jar
+backend/src/main/resources/static/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Vite（frontend）
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
 # 大体积二进制安装包
 mysql/*.msi
 mysql/*.exe
