@@ -42,3 +42,6 @@ mysql/*.exe
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 参考图
+一个参考面板.png
